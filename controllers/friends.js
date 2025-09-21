@@ -3,11 +3,24 @@ const { StatusCodes } = require('http-status-codes')
 const { BadRequestError, NotFoundError } = require('../errors')
 
 const getAllFriends = async (req, res) => {
-    res.send('get all friends')
+  const friends = await Friend.find({ createdBy: req.user.userId }).sort('createdAt')
+    res.status(StatusCodes.OK).json({ friends, count: friends.length })
 }
 
 const getFriend = async (req, res) => {
-  res.send('get friend')
+  const {
+    user: { userId },
+    params: { id: friendId }
+  } = req
+
+  const friend = await Friend.findOne({
+    _id: friendId,
+    createdBy: userId
+  })
+  if (!friend) {
+    throw new NotFoundError(`No friend with id: ${friendId}`)
+  }
+  res.status(StatusCodes.OK).json({ friend })
 }
 
 const createFriend = async (req, res) => {
@@ -17,11 +30,40 @@ const createFriend = async (req, res) => {
 }
 
 const updateFriend = async (req, res) => {
-  res.send('update friend')
+  const {
+    body: { name, birbName, favoriteColor },
+    user: { userId },
+    params: { id: friendId },
+  } = req
+
+  if (name === '' || birbName === '' || favoriteColor === '') {
+    throw new BadRequestError('Name, Birb Name, or Favorite Color fields cannot be empty')
+  }
+  const friend = await Friend.findOneAndUpdate(
+    { _id: friendId, createdBy: userId},
+    req.body,
+    { new: true, runValidators: true}
+  )
+  if (!friend) {
+    throw new NotFoundError(`No friend with id: ${friendId}`)
+  }
+  res.status(StatusCodes.OK).json({ friend })
 }
 
 const deleteFriend = async (req, res) => {
-  res.send('delete friend')
+  const {
+    user: { userId },
+    params: { id: friendId },
+  } = req
+
+  const friend = await Friend.findByIdAndRemove({
+    _id: friendId,
+    createdBy: userId
+  })
+  if (!friend) {
+    throw new NotFoundError(`No friend with id: ${friendId}`)
+  }
+  res.status(StatusCodes.OK).send
 }
 
 module.exports = {
