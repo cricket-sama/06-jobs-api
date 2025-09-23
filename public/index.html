@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Friends List</title>
+  </head>
+  <body>
+    <h1>Friends List</h1>
+    <hr />
+    <p id="message"></p>
+    <hr />
+    <div id="logon-register" style="display: none">
+      <button type="button" id="logon">logon</button>
+      <button type="button" id="register">register</button>
+    </div>
+    <div id="logon-div" style="display: none">
+      <form>
+        <div>
+          <label for="email">email:</label> <input type="email" id="email" />
+        </div>
+        <div>
+          <label for="password">password:</label>
+          <input type="password" id="password" />
+        </div>
+        <button type="button" id="logon-button">logon</button>
+        <button type="button" id="logon-cancel">cancel</button>
+      </form>
+    </div>
+    <div id="register-div" style="display: none">
+      <form>
+        <div>
+          <label for="name">name:</label> <input type="text" id="name" />
+        </div>
+        <div>
+          <label for="email1">email:</label> <input type="email" id="email1" />
+        </div>
+        <div>
+          <label for="password1">password:</label>
+          <input type="password" id="password1" />
+        </div>
+        <div>
+          <label for="password2">verify password:</label>
+          <input type="password" id="password2" />
+        </div>
+        <button type="button" id="register-button">register</button>
+        <button type="button" id="register-cancel">cancel</button>
+      </form>
+    </div>
+    <div id="friends" style="display: none">
+      <p id="friends-message"></p>
+      <table id="friends-table">
+        <tr id="friends-table-header">
+          <th>Friend Name</th>
+          <th>Birb Name</th>
+          <th>Favorite Color</th>
+          <th colspan="2"></th>
+        </tr>
+      </table>
+      <button type="button" id="add-friend">add friend</button>
+      <button type="button" id="logoff">log off</button>
+    </div>
+    <div id="edit-friend" style="display: none">
+      <form>
+        <div>
+          <label for="friend-name">friend name:</label>
+          <input type="text" id="friend-name" />
+        </div>
+        <div>
+          <label for="birb-name">birb-name:</label>
+          <input type="text" id="birb-name" />
+        </div>
+        <div>
+          <label for="favorite-color">favorite-color:</label>
+          <select id="favorite-color">
+            <option value="red">red</option>
+            <option value="orange">orange</option>
+            <option value="yellow">yellow</option>
+            <option value="green">green</option>
+            <option value="blue">blue</option>
+            <option value="purple">purple</option>
+            <option value="pink">pink</option>
+            <option value="brown">brown</option>
+            <option value="white">white</option>
+            <option value="gray">gray</option>
+            <option value="black">black</option>
+          </select>
+        </div>
+        <button type="button" id="adding-friend">add</button>
+        <button type="button" id="edit-cancel">cancel</button>
+      </form>
+    </div>
+    <script src="./index.js" type="module"></script>
+  </body>
+</html>

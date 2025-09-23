@@ -63,7 +63,7 @@ const deleteFriend = async (req, res) => {
   if (!friend) {
     throw new NotFoundError(`No friend with id: ${friendId}`)
   }
-  res.status(StatusCodes.OK).send
+  res.status(StatusCodes.OK).json({ msg: 'The entry was deleted.' })
 }
 
 module.exports = {
