@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 
 const FriendSchema = new mongoose.Schema({
-    name: {
+    friendName: {
         type: String,
         required: [true, 'Please provide friend name'],
         maxLength: 50
@@ -10,7 +10,7 @@ const FriendSchema = new mongoose.Schema({
         type: String,
         required: [true, 'Please provide birb name']
     },
-    favoriteCOlor: {
+    favoriteColor: {
         type: String,
         enum: [
             'red',
